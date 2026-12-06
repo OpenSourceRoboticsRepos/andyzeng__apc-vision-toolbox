@@ -71,7 +71,8 @@ The overlay (`/out/pose_overlay_frame8.png`) shows the tissue box, the two books
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2017/repos/andyzeng__apc-vision-toolbox
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/andyzeng__apc-vision-toolbox.git
+cd andyzeng__apc-vision-toolbox
 docker build --progress=plain -t osrr/andyzeng__apc-vision-toolbox:demo .
 docker run --rm --name osrr_apcvision -v $PWD/out:/out osrr/andyzeng__apc-vision-toolbox:demo
 # negative control (must print RESULT: FAIL, exit 1):
