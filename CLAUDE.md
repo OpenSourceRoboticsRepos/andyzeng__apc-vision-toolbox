@@ -47,3 +47,10 @@ docker run --rm --name osrr_apcvision -v $PWD/out:/out osrr/andyzeng__apc-vision
 - `docker/run_demo.sh` - entry point; prints `[demo] RESULT: PASS|FAIL`.
 Not covered: FCN inference (released Marvin weights return HTTP 403; Marvin needs CUDA 7.5/cuDNN 5),
 ROS services, GPU ICP, benchmark evaluation (5.8 GB).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/andyzeng__apc-vision-toolbox:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/andyzeng__apc-vision-toolbox:demo osrr/andyzeng__apc-vision-toolbox:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
