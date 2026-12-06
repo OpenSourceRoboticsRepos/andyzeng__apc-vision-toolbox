@@ -10,17 +10,17 @@ ros: none (upstream ROS 1 packages not used)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/demo.m, docker/knn_nanoflann.cc, docker/octave-shims/*.m (16 shims)
 base_image: ubuntu:24.04
-gpu_required: no
-data: bundled (data/sample/scene-0000: 15 RGB-D views of shelf bin B, pre-computed FCN masks; object/bin PLY models)
-demo: upstream quick-start mdemo.m in headless Octave: multi-view segmented cloud, 3D background subtraction, PCA + 2x ICP -> 6D poses of 4 objects; poses checked against masked depth (3D) and masks (2D), overlay PNG
+gpu_required: "no"
+data: "bundled (data/sample/scene-0000: 15 RGB-D views of shelf bin B, pre-computed FCN masks; object/bin PLY models)"
+demo: "upstream quick-start mdemo.m in headless Octave: multi-view segmented cloud, 3D background subtraction, PCA + 2x ICP -> 6D poses of 4 objects; poses checked against masked depth (3D) and masks (2D), overlay PNG"
 run_command: docker build --progress=plain -t osrr/andyzeng__apc-vision-toolbox:demo . && docker run --rm --name osrr_apcvision -v $PWD/out:/out osrr/andyzeng__apc-vision-toolbox:demo
 result: success
-result_detail: 4/4 objects posed in 7.7 s (CPU); median 3D distance of observed points to posed model 1.8-3.1 mm, 68-97% of mask pixels covered by projected model; overlay visually correct; 3 cm perturbation control -> 12-20 mm, FAIL; RESULT: PASS
+result_detail: "4/4 objects posed in 7.7 s (CPU); median 3D distance of observed points to posed model 1.8-3.1 mm, 68-97% of mask pixels covered by projected model; overlay visually correct; 3 cm perturbation control -> 12-20 mm, FAIL; RESULT: PASS"
 fixes: MATLAB Computer Vision/Robotics toolbox functions re-implemented as Octave shims (pointCloud, pcread, pcwrite, pcregrigid, pcdownsample, pcdenoise, pcmerge, pctransform, multiQueryKNNSearchImpl via nanoflann oct-file, affine3d, vrrotvec2mat, rotm2quat, histcounts, rosmessage); dlmread shim that errors past EOF (Octave returns [] -> infinite loop in loadCalib.m); mdemo.m evaluated up to its MATLAB-only visualization (insertText/imshow), own overlay instead
 image_size: 1.66 GB
 build_minutes: 1.5
 work_minutes: 45
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
